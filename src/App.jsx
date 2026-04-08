@@ -6,6 +6,7 @@ import { useRandevu } from "./hooks/useRandevu";
 import { useMuayene } from "./hooks/useMuayene";
 import { useDoktorTakvim } from "./hooks/useDoktorTakvim";
 
+
 // ─── Bileşenler ───────────────────────────────────────────────────────────────
 import { Login } from "./components/login/index.jsx";
 import { Sidebar } from "./components/sidebar";
@@ -22,6 +23,7 @@ import {
   BashekimPerformansAnalizi,
 } from "./components/bashekim/BashekimPaneller";
 
+
 // ─── Sabitler ─────────────────────────────────────────────────────────────────
 import { DOKTOR_LISTESI, DOKTOR_HAVUZU } from "./constants/doktorlar";
 import { BASHEKIM_DEMO_SIKAYETLERI } from "./constants/hastaneler";
@@ -30,6 +32,8 @@ import { apiMuayeneUcretiGuncelle } from "./api";
 import {
   haftaBaslangici, haftaBitisi, ayBaslangici, ayBitisi, tarihAraliktaMi,
 } from "./hooks/useDoktorTakvim";
+
+import AdminPanel from "./components/admin/AdminPanel";
 
 const MIN_MUAYENE_UCRETI = 1000;
 const MAX_MUAYENE_UCRETI = 3000;
@@ -303,6 +307,31 @@ export default function App() {
   }
 
   const rol = girisYapanKullanici.rol;
+
+  if (rol === "ADMIN") {
+  return (
+    <div className="dashboard-wrapper">
+      <Sidebar
+        rol={rol}
+        aktifSekme={aktifSekme}
+        setAktifSekme={setAktifSekme}
+        logout={cikisYap}
+      />
+      <main className="main-content">
+        <header className="content-header">
+          <h2>{aktifSekme}</h2>
+          <div className="user-info">
+            <span style={{ color: "#38bdf8", fontWeight: 600 }}>
+              🔐 {girisYapanKullanici.adSoyad || "Admin"}
+            </span>
+            <button className="logout-btn" onClick={cikisYap}>Çıkış</button>
+          </div>
+        </header>
+        <AdminPanel admin={girisYapanKullanici} />
+      </main>
+    </div>
+  );
+}
 
   // ─── Dashboard ────────────────────────────────────────────────────────────────
   return (

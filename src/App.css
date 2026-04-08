@@ -1608,3 +1608,20 @@ body {
     flex-direction: column;
   }
 }
+
+input, select {
+  background-color: #f1f5f9 !important; /* açık gri */
+  color: #0f172a !important; /* koyu yazı */
+  border: 1px solid #cbd5e1;
+}
+
+input::placeholder {
+  color: #64748b;
+}
+
+select {
+  color: #0f172a !important;
+}
+* {
+  color: inherit;
+}

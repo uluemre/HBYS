@@ -40,7 +40,15 @@ export const Sidebar = ({ rol, aktifSekme, setAktifSekme, logout }) => {
       { name: "Personel", icon: "👥" },
       { name: "Otopark Durumu", icon: "🅿️" },
       { name: "Şikayet/Öneri", icon: "📩" }
-    ]
+    ],
+
+  ADMIN: [
+  { name: "Dashboard",   icon: "📊" },
+  { name: "Doktorlar",   icon: "👨‍⚕️" },
+  { name: "Personel",    icon: "👥" },
+  { name: "Doktor Ekle", icon: "➕" },
+],
+
   };
 
   const menuItems = menuMap[rol] || [{ name: "Ana Sayfa", icon: "🏠" }];

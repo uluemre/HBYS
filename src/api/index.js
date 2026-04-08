@@ -1,3 +1,4 @@
+// src/api/index.js
 const BASE_URL = "http://192.168.233.106:8081/api";
 
 const authHeader = () => {
@@ -11,12 +12,22 @@ const jsonHeaders = () => ({
 });
 
 // ─── Auth ─────────────────────────────────────────────────────────────────────
-export const apiLogin = (tcNo, sifre) =>
-    fetch(`${BASE_URL}/auth/login`, {
+export const apiLogin = async (tcNo, sifre) => {
+    const res = await fetch(`${BASE_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ tcNo, sifre }),
-    }).then((r) => r.json());
+    });
+
+    if (!res.ok) throw new Error("Login başarısız");
+
+    const data = await res.json();
+
+    // 🔥 KRİTİK SATIR
+    localStorage.setItem("token", data.token);
+
+    return data;
+};
 
 export const apiRegister = (kayitPaketi) =>
     fetch(`${BASE_URL}/auth/register`, {
@@ -31,12 +42,21 @@ const ROL_ENDPOINT = {
     PERSONEL: "/personeller/me",
     BASHEKIM: "/bashekim/me",
     HASTA: "/hastalar/me",
+    ADMIN: "/admin",
 };
 
-export const apiGetMe = (rol) =>
-    fetch(`${BASE_URL}${ROL_ENDPOINT[rol] ?? "/hastalar/me"}`, {
-        headers: authHeader(),
-    }).then((r) => (r.ok ? r.json() : Promise.reject(r)));
+export const apiGetMe = async (rol) => {
+    const res = await fetch(
+        `${BASE_URL}${ROL_ENDPOINT[rol] ?? "/hastalar/me"}`,
+        {
+            headers: authHeader(),
+        }
+    );
+
+    if (!res.ok) throw new Error("Me bilgisi alınamadı");
+
+    return res.json();
+};
 
 // ─── Randevu ──────────────────────────────────────────────────────────────────
 export const apiRandevuOlustur = (randevuPaketi) =>
@@ -57,3 +77,14 @@ export const apiMuayeneUcretiGuncelle = (muayeneUcreti) =>
 // ─── Otopark ──────────────────────────────────────────────────────────────────
 export const apiOtoparkDurum = () =>
     fetch(`${BASE_URL}/otopark/durum`).then((r) => r.json());
+export const apiAdminDashboard = async () => {
+    const res = await fetch(`${BASE_URL}/admin/dashboard`, {
+        headers: authHeader(),
+    });
+
+    if (!res.ok) throw new Error("Admin dashboard alınamadı");
+
+    return res.json();
+};
+
+export * from "./admin";
