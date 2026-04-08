@@ -88,3 +88,27 @@ export const apiAdminDashboard = async () => {
 };
 
 export * from "./admin";
+// Şikayet / Öneri
+export const apiSikayetGonder = (payload) =>
+    fetch(`${BASE_URL}/sikayet-oneri`, {
+        method: "POST",
+        headers: jsonHeaders(),
+        body: JSON.stringify(payload),
+    });
+
+export const apiSikayetlerimi = () =>
+    fetch(`${BASE_URL}/sikayet-oneri/benim`, {
+        headers: authHeader(),
+    }).then((r) => r.json());
+
+export const apiTumSikayetler = () =>
+    fetch(`${BASE_URL}/sikayet-oneri/tumu`, {
+        headers: authHeader(),
+    }).then((r) => r.json());
+
+export const apiSikayetDurumGuncelle = (id, payload) =>
+    fetch(`${BASE_URL}/sikayet-oneri/${id}/durum`, {
+        method: "PUT",
+        headers: jsonHeaders(),
+        body: JSON.stringify(payload),
+    });

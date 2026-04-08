@@ -13,6 +13,8 @@ import { Sidebar } from "./components/sidebar";
 import ParkingLot from "./components/ParkingLot";
 import { PatientProfileInfo, DoctorProfileInfo } from "./components/profile/ProfileComponents";
 import { TableRandevular, TableTahliller, TableYatislar, TableSikayet, TablePersonel, TableReceteler } from "./components/tables/index.js";
+import { SikayetOneriForm, BashekimSikayetOneriPaneli } from "./components/SikayetOneri";
+
 import HastaRandevuAkisi from "./components/hasta/HastaRandevuAkisi";
 import MuayeneSurecleri from "./components/doktor/MuayeneSurecleri";
 import CalismaTakvimi from "./components/doktor/CalismaTakvimi";
@@ -309,29 +311,29 @@ export default function App() {
   const rol = girisYapanKullanici.rol;
 
   if (rol === "ADMIN") {
-  return (
-    <div className="dashboard-wrapper">
-      <Sidebar
-        rol={rol}
-        aktifSekme={aktifSekme}
-        setAktifSekme={setAktifSekme}
-        logout={cikisYap}
-      />
-      <main className="main-content">
-        <header className="content-header">
-          <h2>{aktifSekme}</h2>
-          <div className="user-info">
-            <span style={{ color: "#38bdf8", fontWeight: 600 }}>
-              🔐 {girisYapanKullanici.adSoyad || "Admin"}
-            </span>
-            <button className="logout-btn" onClick={cikisYap}>Çıkış</button>
-          </div>
-        </header>
-        <AdminPanel admin={girisYapanKullanici} />
-      </main>
-    </div>
-  );
-}
+    return (
+      <div className="dashboard-wrapper">
+        <Sidebar
+          rol={rol}
+          aktifSekme={aktifSekme}
+          setAktifSekme={setAktifSekme}
+          logout={cikisYap}
+        />
+        <main className="main-content">
+          <header className="content-header">
+            <h2>{aktifSekme}</h2>
+            <div className="user-info">
+              <span style={{ color: "#38bdf8", fontWeight: 600 }}>
+                🔐 {girisYapanKullanici.adSoyad || "Admin"}
+              </span>
+              <button className="logout-btn" onClick={cikisYap}>Çıkış</button>
+            </div>
+          </header>
+          <AdminPanel admin={girisYapanKullanici} />
+        </main>
+      </div>
+    );
+  }
 
   // ─── Dashboard ────────────────────────────────────────────────────────────────
   return (
@@ -466,7 +468,7 @@ export default function App() {
 
           {/* ── Başhekim panelleri ── */}
           {(aktifSekme === "Şikayet/Öneri Yönetimi" || (aktifSekme === "Şikayet/Öneri" && rol === "BASHEKIM")) && (
-            <BashekimSikayetleri />
+            <BashekimSikayetOneriPaneli />
           )}
           {aktifSekme === "Nöbet ve Çalışma Çizelgesi" && rol === "BASHEKIM" && (
             <BashekimNobetleri
@@ -491,8 +493,9 @@ export default function App() {
           {/* ── Ortak ── */}
           {aktifSekme === "Otopark Durumu" && <ParkingLot />}
           {aktifSekme === "Yatışlar" && <TableYatislar />}
-          {aktifSekme === "Şikayet/Öneri" && rol !== "BASHEKIM" && <TableSikayet />}
-          {aktifSekme === "Personel" && rol !== "PERSONEL" && <TablePersonel personel={null} />}
+          {aktifSekme === "Şikayet/Öneri" && !["BASHEKIM"].includes(rol) && (
+            <SikayetOneriForm girisYapanKullanici={girisYapanKullanici} />
+          )}          {aktifSekme === "Personel" && rol !== "PERSONEL" && <TablePersonel personel={null} />}
 
         </div>
       </main>
