@@ -329,7 +329,7 @@ export default function App() {
               <button className="logout-btn" onClick={cikisYap}>Çıkış</button>
             </div>
           </header>
-          <AdminPanel admin={girisYapanKullanici} />
+          <AdminPanel />
         </main>
       </div>
     );

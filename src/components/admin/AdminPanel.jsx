@@ -30,14 +30,14 @@ const POLIKLINIKLER = [
 ];
 
 // ─── Stil sabitleri ────────────────────────────────────────────────────────────
-const thStyle = { padding: "11px 16px", fontWeight: 500, fontSize: "0.8rem", color: "#64748b" };
-const tdStyle = { padding: "12px 16px", color: "#cbd5e1" };  // ✅ açık gri - koyu temada okunabilir
+const thStyle = { padding: "11px 16px", fontWeight: 600, fontSize: "0.8rem", color: "#64748b", textTransform: "uppercase" };
+const tdStyle = { padding: "12px 16px", color: "#334155" };
 const inputStyle = {
-    background: "#0f1a24",
-    border: "1px solid #1e3a4f",
+    background: "#ffffff",
+    border: "1px solid #cbd5e1",
     borderRadius: "10px",
     padding: "10px 13px",
-    color: "#e2e8f0",  // ✅ açık beyaz - okunabilir
+    color: "#0f172a",
     fontSize: "0.9rem",
     outline: "none",
     width: "100%",
@@ -48,9 +48,9 @@ const rozetStyle = (renk) => ({
     borderRadius: "6px", padding: "2px 9px", fontSize: "0.76rem", fontWeight: 600,
 });
 const butonStyle = (renk) => ({
-    background: `${renk}18`, color: renk, border: `1px solid ${renk}44`,
+    background: "#ffffff", color: renk === "#475569" ? "#334155" : renk, border: "1px solid #cbd5e1",
     borderRadius: "7px", padding: "4px 13px", fontSize: "0.8rem",
-    cursor: "pointer", fontWeight: 500,
+    cursor: "pointer", fontWeight: 500, transition: "0.2s"
 });
 const uyariStyle = (renk) => ({
     background: `${renk}14`, border: `1px solid ${renk}44`, borderRadius: "10px",
@@ -65,7 +65,7 @@ function StatKart({ baslik, deger, renk, ikon }) {
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
             style={{
-                background: hover ? "#1a2e40" : "#162030",
+                background: hover ? "#f8fafc" : "#ffffff",
                 border: `1px solid ${renk}${hover ? "66" : "33"}`,
                 borderRadius: "16px",
                 padding: "22px 26px",
@@ -76,7 +76,7 @@ function StatKart({ baslik, deger, renk, ikon }) {
                 minWidth: "150px",
                 cursor: "default",
                 transform: hover ? "translateY(-4px) scale(1.03)" : "translateY(0) scale(1)",
-                boxShadow: hover ? `0 8px 24px ${renk}22` : "none",
+                boxShadow: hover ? `0 8px 24px ${renk}22` : "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
                 transition: "all 0.2s ease",
             }}
         >
@@ -92,7 +92,7 @@ function StatKart({ baslik, deger, renk, ikon }) {
                 <div style={{ fontSize: "1.9rem", fontWeight: 700, color: renk, lineHeight: 1 }}>
                     {deger ?? "—"}
                 </div>
-                <div style={{ fontSize: "0.8rem", color: "#94a3b8", marginTop: "5px" }}>
+                <div style={{ fontSize: "0.8rem", color: "#64748b", marginTop: "5px" }}>
                     {baslik}
                 </div>
             </div>
@@ -103,7 +103,7 @@ function StatKart({ baslik, deger, renk, ikon }) {
 function FormSatir({ label, children }) {
     return (
         <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-            <label style={{ fontSize: "0.8rem", color: "#94a3b8", fontWeight: 500 }}>{label}</label>
+            <label style={{ fontSize: "0.8rem", color: "#64748b", fontWeight: 600 }}>{label}</label>
             {children}
         </div>
     );
@@ -143,10 +143,10 @@ function DoktorlarSekmesi({ doktorlar, yukleniyor, onSil }) {
             {doktorlar.length === 0 ? (
                 <p style={{ color: "#64748b" }}>Henüz kayıtlı doktor yok.</p>
             ) : (
-                <div style={{ overflowX: "auto", borderRadius: "12px", border: "1px solid #1e293b" }}>
+                <div style={{ overflowX: "auto", borderRadius: "12px", border: "1px solid #e2e8f0", background: "#ffffff", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)" }}>
                     <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.88rem" }}>
                         <thead>
-                            <tr style={{ background: "#0f1a24", textAlign: "left" }}>
+                            <tr style={{ background: "#f8fafc", textAlign: "left" }}>
                                 <th style={thStyle}>Ad Soyad</th>
                                 <th style={thStyle}>Ünvan</th>
                                 <th style={thStyle}>Uzmanlık</th>
@@ -157,8 +157,8 @@ function DoktorlarSekmesi({ doktorlar, yukleniyor, onSil }) {
                         </thead>
                         <tbody>
                             {doktorlar.map((d, i) => (
-                                <tr key={d.id} style={{ borderTop: "1px solid #000712", background: i % 2 === 0 ? "transparent" : "#0d1820" }}>
-                                    <td style={tdStyle}><span style={{ fontWeight: 600, color: "#e2e8f0" }}>{d.adSoyad}</span></td>
+                                <tr key={d.id} style={{ borderTop: "1px solid #e2e8f0", background: i % 2 === 0 ? "#ffffff" : "#f8fafc", transition: "0.2s" }} onMouseEnter={(e) => e.currentTarget.style.background = "#f1f5f9"} onMouseLeave={(e) => e.currentTarget.style.background = i % 2 === 0 ? "#ffffff" : "#f8fafc"}>
+                                    <td style={tdStyle}><span style={{ fontWeight: 600, color: "#0f172a" }}>{d.adSoyad}</span></td>
                                     <td style={tdStyle}><span style={rozetStyle("#38bdf8")}>{d.unvan}</span></td>
                                     <td style={tdStyle}>{d.uzmanlikAlani}</td>
                                     <td style={{ ...tdStyle, fontFamily: "monospace", color: "#64748b", fontSize: "0.82rem" }}>{d.tcNo}</td>
@@ -213,10 +213,10 @@ function PersonelSekmesi() {
             {personeller.length === 0 ? (
                 <p style={{ color: "#64748b" }}>Henüz kayıtlı personel yok.</p>
             ) : (
-                <div style={{ overflowX: "auto", borderRadius: "12px", border: "1px solid #1e293b" }}>
+                <div style={{ overflowX: "auto", borderRadius: "12px", border: "1px solid #e2e8f0", background: "#ffffff", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)" }}>
                     <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.88rem" }}>
                         <thead>
-                            <tr style={{ background: "#0f1a24", textAlign: "left" }}>
+                            <tr style={{ background: "#f8fafc", textAlign: "left" }}>
                                 <th style={thStyle}>Ad Soyad</th>
                                 <th style={thStyle}>Görev</th>
                                 <th style={thStyle}>Birim</th>
@@ -226,8 +226,8 @@ function PersonelSekmesi() {
                         </thead>
                         <tbody>
                             {personeller.map((p, i) => (
-                                <tr key={p.id} style={{ borderTop: "1px solid #1e293b", background: i % 2 === 0 ? "transparent" : "#0d1820" }}>
-                                    <td style={tdStyle}><span style={{ fontWeight: 600, color: "#e2e8f0" }}>{p.adSoyad}</span></td>
+                                <tr key={p.id} style={{ borderTop: "1px solid #e2e8f0", background: i % 2 === 0 ? "#ffffff" : "#f8fafc", transition: "0.2s" }} onMouseEnter={(e) => e.currentTarget.style.background = "#f1f5f9"} onMouseLeave={(e) => e.currentTarget.style.background = i % 2 === 0 ? "#ffffff" : "#f8fafc"}>
+                                    <td style={tdStyle}><span style={{ fontWeight: 600, color: "#0f172a" }}>{p.adSoyad}</span></td>
                                     <td style={tdStyle}><span style={rozetStyle("#fb923c")}>{p.gorev || "—"}</span></td>
                                     <td style={tdStyle}>{p.birimAdi || p.birim || "—"}</td>
                                     <td style={{ ...tdStyle, fontFamily: "monospace", color: "#64748b", fontSize: "0.82rem" }}>{p.tcNo}</td>
@@ -316,7 +316,7 @@ function DoktorEkleSekmesi() {
                             type="submit"
                             disabled={gonderiliyor}
                             style={{
-                                background: gonderiliyor ? "#1e293b" : "linear-gradient(135deg, #0ea5e9, #38bdf8)",
+                                background: gonderiliyor ? "#cbd5e1" : "#0ea5e9",
                                 color: "#fff", border: "none", borderRadius: "10px",
                                 padding: "11px 28px", fontSize: "0.92rem", fontWeight: 600,
                                 cursor: gonderiliyor ? "not-allowed" : "pointer",
@@ -341,7 +341,7 @@ const SEKMELER = [
 ];
 
 // ─── Ana Panel ────────────────────────────────────────────────────────────────
-export default function AdminPanel({ admin }) {
+export default function AdminPanel() {
     const [aktifSekme, setAktifSekme] = useState("dashboard");
     const [istatistikler, setIstatistikler] = useState(null);
     const [doktorlar, setDoktorlar] = useState([]);
@@ -377,16 +377,16 @@ export default function AdminPanel({ admin }) {
     return (
         <div>
             {/* Sekme nav */}
-            <div style={{ display: "flex", gap: "2px", borderBottom: "1px solid #1e293b", marginBottom: "28px" }}>
+            <div style={{ display: "flex", gap: "2px", borderBottom: "1px solid #e2e8f0", marginBottom: "28px" }}>
                 {SEKMELER.map((s) => (
                     <button
                         key={s.key}
                         onClick={() => setAktifSekme(s.key)}
                         style={{
                             background: "none", border: "none", cursor: "pointer",
-                            padding: "10px 20px", fontSize: "0.88rem", fontWeight: 500,
-                            color: aktifSekme === s.key ? "#38bdf8" : "#64748b",
-                            borderBottom: aktifSekme === s.key ? "2px solid #38bdf8" : "2px solid transparent",
+                            padding: "10px 20px", fontSize: "0.88rem", fontWeight: 600,
+                            color: aktifSekme === s.key ? "#0ea5e9" : "#64748b",
+                            borderBottom: aktifSekme === s.key ? "2px solid #0ea5e9" : "2px solid transparent",
                             marginBottom: "-1px", transition: "color 0.15s",
                             display: "flex", alignItems: "center", gap: "6px",
                         }}
