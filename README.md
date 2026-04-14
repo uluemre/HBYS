@@ -1,16 +1,10 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+<img width="1846" height="889" alt="Tahliller" src="https://github.com/user-attachments/assets/b7e08ca2-4e65-4103-b3a0-043bd84ae1f9" />
+<img width="1848" height="889" alt="Şikayet" src="https://github.com/user-attachments/assets/4807185c-5728-43be-af56-8a328e43fecd" />
+<img width="1842" height="885" alt="SikayetBashekim" src="https://github.com/user-attachments/assets/ee3f4c7d-419f-4fa3-bb53-62d7b72cb68f" />
+<img width="1848" height="882" alt="Reçete" src="https://github.com/user-attachments/assets/654347cc-9a1c-46c4-a56c-f6cdd0eef280" />
+<img width="1531" height="886" alt="doktorkayıt" src="https://github.com/user-attachments/assets/160ee8f8-dbfb-4ea9-ac8c-b2a41a755f84" />
+<img width="1847" height="884" alt="CalısmaTakvimi" src="https://github.com/user-attachments/assets/3ccc9922-d15b-439c-bf1e-800ea8462a7f" />
+<img width="1848" height="887" alt="Bashekim syf" src="https://github.com/user-attachments/assets/5cd9ed58-b12f-4846-8be4-5a44d50cdddd" />
+<img width="1847" height="888" alt="Bashekim perf syf" src="https://github.com/user-attachments/assets/31053bc3-b165-405a-9d62-035d4ac71084" />
+<img width="1841" height="885" alt="Bashekim nöbet syf" src="https://github.com/user-attachments/assets/571a13cf-b3cf-4e98-aa23-d9cf151f277a" />
+<img width="1531" height="878" alt="admin syf" src="https://github.com/user-attachments/assets/4eb1739d-842f-45b6-a709-3eebb45c5d1b" />
